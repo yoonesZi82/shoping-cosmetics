@@ -216,7 +216,7 @@ function Navbar({ isLogin }) {
           <div className="flex justify-around items-center gap-8 mt-1 text-xl">
             <Link href="/cart">
               <Badge count={orders.length > 0 ? orders.length : 0} size="small">
-                <PiBasketBold size={20} color="#404517  " />
+                <PiBasketBold size={20} color="#000085  " />
               </Badge>
             </Link>
             <Link href="/wishlist">
@@ -224,7 +224,7 @@ function Navbar({ isLogin }) {
                 count={wishlist.length > 0 ? wishlist.length : 0}
                 size="small"
               >
-                <PiHeartBold size={20} color="#404517  " />
+                <PiHeartBold size={20} color="#000085  " />
               </Badge>
             </Link>
           </div>
@@ -234,7 +234,7 @@ function Navbar({ isLogin }) {
             className="justify-center items-center bg-sidebarTheme shadow-none border-b border-b-none w-[50%] desktop:w-[75%] laptop:w-[75%] mobile:w-[50%] tablet:w-[70%] !text-navbarDashboard [&_li]:!text-navbarDashboard"
           />
           <p className="font-black text-navbarDashboard text-xl">
-            MY LOVE FLOWERS
+            MY LOVE C
           </p>
         </main>
       </div>

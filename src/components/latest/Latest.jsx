@@ -1,13 +1,14 @@
 "use client";
 import Product from "../product/Product";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { Loader } from "@/components/loading/product/Loader";
 import GlobalBtn from "../global-button/GlobalBtn";
-import { Pagination } from "antd";
-import { PiHeartBold } from "react-icons/pi";
+import { Button, Pagination } from "antd";
+import { PiArrowDown, PiHeartBold } from "react-icons/pi";
 
 const Latest = ({ count, pagination, id, wishlist }) => {
+  const cartRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [products, setProducts] = useState([]);
@@ -83,151 +84,164 @@ const Latest = ({ count, pagination, id, wishlist }) => {
     setCurrentPage(page);
     window.scrollTo(0, 0);
   };
+
+  const goToCartPart = () => {
+    cartRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <div
-      className={` laptop:px-[163px] mx-auto px-6 mobile:px-6 tablet:px-6 ${
+      className={` laptop:px-[163px] flex flex-col gap-16  mx-auto px-6 mobile:px-6 tablet:px-6 ${
         pagination ? "py-[50px]" : "py-[50px]"
       } w-full`}
     >
-      {pagination && !wishlist ? (
-        <section className="flex justify-start items-center">
-          <div>
-            <p className="text-secondary text-4xl">همه محصولات</p>
-            <span className="mt-1 text-secondary">All products</span>
-          </div>
-        </section>
-      ) : pagination && wishlist ? (
-        <section className="flex justify-start items-center">
-          <div>
-            <p className="text-secondary text-4xl">علاقه مندی ها</p>
-            <span className="mt-1 text-secondary">Wishlist products</span>
-          </div>
-        </section>
-      ) : (
-        <section className="flex flex-row-reverse justify-between items-center">
-          <GlobalBtn
-            title={"دیدن همه محصولات"}
-            link={"/category"}
-            iconName={"PiArrowLeftBold"}
-            model={1}
-          />
-          <div>
-            <p className="text-secondary text-4xl">آخرین محصولات</p>
-            <span className="mt-1 text-secondary">Latest products</span>
-          </div>
-        </section>
-      )}
+      <div className="flex justify-between items-center gap-3 w-full">
+        <hr className="border border-gray-200 w-full" />
+        <Button variant="dashed" type="text" onClick={goToCartPart}>
+          <PiArrowDown size={24} />
+        </Button>
+        <hr className="border border-gray-200 w-full" />
+      </div>
+      <div ref={cartRef} className="scroll-mt-20">
+        {pagination && !wishlist ? (
+          <section className="flex justify-start items-center">
+            <div>
+              <p className="text-secondary text-4xl">همه محصولات</p>
+              <span className="mt-1 text-secondary">All products</span>
+            </div>
+          </section>
+        ) : pagination && wishlist ? (
+          <section className="flex justify-start items-center">
+            <div>
+              <p className="text-secondary text-4xl">علاقه مندی ها</p>
+              <span className="mt-1 text-secondary">Wishlist products</span>
+            </div>
+          </section>
+        ) : (
+          <section className="flex flex-row-reverse justify-between items-center">
+            <GlobalBtn
+              title={"دیدن همه محصولات"}
+              link={"/category"}
+              iconName={"PiArrowLeftBold"}
+              model={1}
+            />
+            <div>
+              <p className="text-secondary text-4xl">آخرین محصولات</p>
+              <span className="mt-1 text-secondary">Latest products</span>
+            </div>
+          </section>
+        )}
 
-      {pagination && !wishlist ? (
-        <main
-          data-aos="fade-up"
-          className={
-            paginatedProducts.length === 0 || loading || error
-              ? " w-full py-5 flex justify-center items-center"
-              : " pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
-          }
-        >
-          {loading && <Loader />}
-          {error && (
-            <p className="font-medium text-secondary text-2xl"> {error} </p>
-          )}
-          {pagination &&
-            !loading &&
-            !error &&
-            paginatedProducts.length === 0 && (
+        {pagination && !wishlist ? (
+          <main
+            data-aos="fade-up"
+            className={
+              paginatedProducts.length === 0 || loading || error
+                ? " w-full py-5 flex justify-center items-center"
+                : " pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
+            }
+          >
+            {loading && <Loader />}
+            {error && (
+              <p className="font-medium text-secondary text-2xl"> {error} </p>
+            )}
+            {pagination &&
+              !loading &&
+              !error &&
+              paginatedProducts.length === 0 && (
+                <p className="font-medium text-secondary text-2xl">
+                  {" "}
+                  محصولی برای نمایش وجود ندارد{" "}
+                </p>
+              )}
+            {pagination &&
+              !loading &&
+              !error &&
+              paginatedProducts.length > 0 &&
+              paginatedProducts?.map((product) => {
+                return <Product key={product.id} {...product} userID={id} />;
+              })}
+          </main>
+        ) : pagination && wishlist ? (
+          <main
+            data-aos="fade-up"
+            className={
+              paginatedProducts.length === 0 || loading || error
+                ? " w-full py-5 flex justify-center items-center"
+                : "pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
+            }
+          >
+            {loading && <Loader />}
+            {error && (
+              <p className="font-medium text-secondary text-2xl"> {error} </p>
+            )}
+            {pagination &&
+              !loading &&
+              !error &&
+              paginatedProducts.length === 0 && (
+                <section className="flex flex-col justify-center items-center gap-3 pt-6 w-full">
+                  <PiHeartBold size={150} color="#513d4d " />
+                  <p className="text-[48px] text-secondary">محصولی یافت نشد</p>
+                  <span className="block text-secondary">
+                    شما هنوز هیچ محصولی در لیست علاقه مندی های خود ندارید.
+                  </span>
+                  <span className="block text-secondary">
+                    در صفحه "فروشگاه" محصولات جالب زیادی پیدا خواهید کرد.
+                  </span>
+                  <GlobalBtn
+                    title={"فروشگاه"}
+                    link={"/category"}
+                    model={1}
+                    iconName={"PiBasketBold"}
+                  />
+                </section>
+              )}
+            {pagination &&
+              !loading &&
+              !error &&
+              paginatedProducts.length > 0 &&
+              paginatedProducts?.map((favorite) => {
+                const product = favorite.product;
+                return <Product key={product.id} {...product} userID={id} />;
+              })}
+          </main>
+        ) : (
+          <main
+            data-aos="fade-up"
+            className={
+              products.length === 0 || loading || error
+                ? " w-full py-5 flex justify-center items-center"
+                : "pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
+            }
+          >
+            {loading && <Loader />}
+            {error && (
+              <p className="font-medium text-secondary text-2xl"> {error} </p>
+            )}
+            {!loading && !error && products.length === 0 && (
               <p className="font-medium text-secondary text-2xl">
                 {" "}
                 محصولی برای نمایش وجود ندارد{" "}
               </p>
             )}
-          {pagination &&
-            !loading &&
-            !error &&
-            paginatedProducts.length > 0 &&
-            paginatedProducts?.map((product) => {
-              return <Product key={product.id} {...product} userID={id} />;
-            })}
-        </main>
-      ) : pagination && wishlist ? (
-        <main
-          data-aos="fade-up"
-          className={
-            paginatedProducts.length === 0 || loading || error
-              ? " w-full py-5 flex justify-center items-center"
-              : "pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
-          }
-        >
-          {loading && <Loader />}
-          {error && (
-            <p className="font-medium text-secondary text-2xl"> {error} </p>
-          )}
-          {pagination &&
-            !loading &&
-            !error &&
-            paginatedProducts.length === 0 && (
-              <section className="flex flex-col justify-center items-center gap-3 pt-6 w-full">
-                <PiHeartBold size={150} color="#513d4d " />
-                <p className="text-[48px] text-secondary">محصولی یافت نشد</p>
-                <span className="block text-secondary">
-                  شما هنوز هیچ محصولی در لیست علاقه مندی های خود ندارید.
-                </span>
-                <span className="block text-secondary">
-                  در صفحه "فروشگاه" محصولات جالب زیادی پیدا خواهید کرد.
-                </span>
-                <GlobalBtn
-                  title={"فروشگاه"}
-                  link={"/category"}
-                  model={1}
-                  iconName={"PiBasketBold"}
-                />
-              </section>
-            )}
-          {pagination &&
-            !loading &&
-            !error &&
-            paginatedProducts.length > 0 &&
-            paginatedProducts?.map((favorite) => {
-              const product = favorite.product;
-              return <Product key={product.id} {...product} userID={id} />;
-            })}
-        </main>
-      ) : (
-        <main
-          data-aos="fade-up"
-          className={
-            products.length === 0 || loading || error
-              ? " w-full py-5 flex justify-center items-center"
-              : "pt-[50px] place-content-center gap-20 grid grid-cols-1 laptop:grid-cols-4 tablet:grid-cols-2"
-          }
-        >
-          {loading && <Loader />}
-          {error && (
-            <p className="font-medium text-secondary text-2xl"> {error} </p>
-          )}
-          {!loading && !error && products.length === 0 && (
-            <p className="font-medium text-secondary text-2xl">
-              {" "}
-              محصولی برای نمایش وجود ندارد{" "}
-            </p>
-          )}
-          {!loading &&
-            !error &&
-            products.length > 0 &&
-            products?.map((product) => {
-              return <Product key={product.id} {...product} userID={id} />;
-            })}
-        </main>
-      )}
+            {!loading &&
+              !error &&
+              products.length > 0 &&
+              products?.map((product) => {
+                return <Product key={product.id} {...product} userID={id} />;
+              })}
+          </main>
+        )}
 
-      {pagination && !loading && !error && (
-        <div className="flex justify-center items-center mt-10">
-          <Pagination
-            defaultCurrent={currentPage}
-            total={total}
-            onChange={(page) => changeCurrentPage(page)}
-          />
-        </div>
-      )}
+        {pagination && !loading && !error && (
+          <div className="flex justify-center items-center mt-10">
+            <Pagination
+              defaultCurrent={currentPage}
+              total={total}
+              onChange={(page) => changeCurrentPage(page)}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

@@ -13,14 +13,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        whiteText: "#404517",
-        darkBrown: "#DDE3AB",
-        lightBrown: "#DDE3AB",
-        textBrown: "#DDE3AB",
-        sidebarTheme: "#DDE3AB",
-        navbarDashboard: "#404517",
-        contentDashboard: "#404517",
-        secondary: "#404517",
+        whiteText: "#000085",
+        darkBrown: "#b8b8ff",
+        lightBrown: "#b8b8ff",
+        textBrown: "#b8b8ff",
+        sidebarTheme: "#b8b8ff",
+        navbarDashboard: "#000085",
+        contentDashboard: "#000085",
+        secondary: "#000085",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

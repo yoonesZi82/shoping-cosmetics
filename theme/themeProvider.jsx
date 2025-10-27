@@ -12,12 +12,12 @@ const ThemeProvider = ({ children }) => {
         components: {
           Menu: {
             iconSize: 16,
-            itemColor: "#404517",
-            itemHoverColor: "#404517",
-            horizontalItemSelectedColor: "#404517",
+            itemColor: "#b8b8ff",
+            itemHoverColor: "#b8b8ff",
+            horizontalItemSelectedColor: "#b8b8ff",
             itemSelectedBg: "rgba(0, 0, 0, 0.1)",
-            itemSelectedColor: "#404517",
-            darkItemBg: "#404517",
+            itemSelectedColor: "#b8b8ff",
+            darkItemBg: "#b8b8ff",
             fontSize: 16,
           },
 
@@ -29,22 +29,22 @@ const ThemeProvider = ({ children }) => {
             fontSize: 16,
           },
           Pagination: {
-            itemBg: "#404517",
-            itemActiveBg: "#DDE3AB",
+            itemBg: "#b8b8ff",
+            itemActiveBg: "#b8dbff",
           },
           Collapse: {
-            contentBg: "#DDE3AB",
-            colorText: "#404517",
-            headerBg: "#DDE3AB",
+            contentBg: "#b8dbff",
+            colorText: "#b8b8ff",
+            headerBg: "#b8dbff",
           },
           Table: {
-            headerBg: "#DDE3AB",
-            headerColor: "#404517",
-            rowHoverBg: "#404517",
+            headerBg: "#b8dbff",
+            headerColor: "#b8b8ff",
+            rowHoverBg: "#b8b8ff",
           },
           Result: {
-            colorTextHeading: "#404517",
-            colorText: "#404517",
+            colorTextHeading: "#b8b8ff",
+            colorText: "#b8b8ff",
           },
         },
         token: {
